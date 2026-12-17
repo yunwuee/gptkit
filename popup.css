@@ -1,0 +1,36 @@
+:root{color-scheme:light;--bg:#fff;--ink:#17191e;--line:#e9ebef;--muted:#707786;--wash:#f5f6f8;--accent:#315bdb;--tint:#edf3ff;--danger:#bc3636}
+:root.dark{color-scheme:dark;--bg:#202124;--ink:#f6f7fb;--line:#37393f;--muted:#acb1bd;--wash:#2e3035;--accent:#9ab9ff;--tint:#2d3954;--danger:#ffa09d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;width:332px;font:14px/1.45 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:11px;margin:0 16px;padding:17px 2px 15px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px;letter-spacing:-.55px;font-weight:650;flex:1}
+#version{font-size:12px;color:var(--muted);font-weight:500;padding:3px 9px;background:var(--wash);border-radius:24px;font-variant-numeric:tabular-nums}
+main{padding:8px}
+button,.row{background:none;border:0;font:inherit;color:inherit}
+button,a{cursor:pointer}
+button,.row{border-radius:11px;text-decoration:none}
+button:not(:disabled):hover,a.row:hover{background:var(--wash)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+button:disabled{cursor:wait;color:var(--muted)}
+svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row,#result{display:flex;align-items:center}
+.row{width:100%;min-height:46px;gap:12px;text-align:left;padding:10px 12px;min-width:0}
+.label{flex:1;min-width:0;font-weight:500}
+.hint,.end,small{color:var(--muted);font-size:12px}
+#checkState[data-new]{color:var(--accent)}
+.end{width:16px;height:16px;margin-left:-7px}
+small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:2px;font-weight:400}
+#result{justify-content:space-between;gap:5px;border-radius:10px;padding:9px 12px;margin:0 7px 4px;background:var(--tint);color:var(--accent)}
+#result[data-error]{color:var(--danger)}
+#result[data-error]{background:var(--wash)}
+#release{color:inherit;font-weight:600;white-space:nowrap;text-underline-offset:3px}
+#check:disabled .refresh{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#check:disabled .refresh{animation:none}}
+
+#check .refresh{color:var(--accent)}
+#repo small{font-family:"Segoe UI",system-ui,sans-serif;letter-spacing:.1px}
+#checkState{font-variant-numeric:tabular-nums}
+#version{background:var(--tint);color:var(--accent)}
+#checkState.chevron{font:22px/16px system-ui;margin-right:3px}

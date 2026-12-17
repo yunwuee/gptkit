@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+ <title>GPTKit</title>
+ <defs>
+  <linearGradient id="ink" x1="16" y1="4" x2="102" y2="124" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#3578FC"/><stop offset=".55" stop-color="#3747EC"/><stop offset="1" stop-color="#3624BD"/>
+  </linearGradient>
+  <radialGradient id="sky" cx="0" cy="0" r="1" gradientTransform="translate(2 0) rotate(49) scale(106)" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#70DEFF"/><stop offset="1" stop-color="#4588F4" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="edge" x1="64" y1="2" x2="64" y2="126" gradientUnits="userSpaceOnUse">
+   <stop stop-color="white" stop-opacity=".38"/><stop offset=".5" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#131184" stop-opacity=".33"/>
+  </linearGradient>
+  <path id="base" d="M64 2C85 2 100 2 111 10S126 33 126 64 122 110 111 118 85 126 64 126 28 126 17 118 2 95 2 64 6 18 17 10 43 2 64 2Z"/>
+ </defs>
+ <use href="#base" fill="url(#ink)"/>
+ <use href="#base" fill="url(#sky)"/>
+ <use href="#base" stroke="url(#edge)" stroke-width="2"/>
+ <path d="M72 26a39.5 39.5 0 0 0-47.5 56.5L20 103q-.9 4 3.3 3l20.5-5.6A40.5 40.5 0 0 0 101 64q0-4-4-4H63a7.5 7.5 0 0 0 0 15h20.6a25 25 0 0 1-35.3 10.8q-2-1.2-4.8-.6l-5.8 1.6 1.7-6.6q.5-2-1-4.6A24.7 24.7 0 0 1 68 40.7 7.65 7.65 0 0 0 72 26Z" fill="#FFFFFF"/>
+ <path transform="translate(11 3) scale(.90)" d="M96 14q1.8 0 2.5 3.4c2.4 11 5.9 14.5 16.3 17q6.4 1.6 0 3.4c-10.4 2.7-13.8 6-16.3 16.1q-2 6.5-4 0c-2.5-10.2-6.1-13.4-16.3-16.1q-6.4-1.8 0-3.4c10.2-2.5 13.7-6 16.3-17Q95 14 96 14" fill="#91FFDD"/>
+</svg>
