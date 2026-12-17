@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPTKit · 在线更新</title>
+<link rel="stylesheet" href="update.css">
+<script src="catalog.js" defer></script>
+<script src="updates.js" defer></script>
+<script src="installer.js" defer></script>
+<script src="update.js" defer></script>
+</head>
+<body>
+<main>
+ <header><img src="icons/128.png" width="48" height="48" alt=""><b>GPTKit</b><span id="current"></span></header>
+ <h1 id="title">在线更新</h1>
+ <div id="state" role="status" aria-live="polite"></div>
+ <progress id="progress"></progress>
+ <p id="help"></p>
+ <button type="button" id="install" hidden></button>
+ <button type="button" id="retry" hidden></button>
+ <footer>
+  <a id="releases" href="https://github.com/yunwuee/gptkit/releases/latest" target="_blank" rel="noopener noreferrer"></a>
+  <a id="manual" href="https://github.com/yunwuee/gptkit/releases/latest/download/GPTKit.zip" rel="noopener noreferrer"></a>
+ </footer>
+</main>
+</body></html>

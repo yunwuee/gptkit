@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GPTKit",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "在 ChatGPT 网页内使用 Dot 子代理，管理独立对话、附件与本机快照。Local chat history and Dot tools for ChatGPT.",
   "host_permissions": [
     "https://chatgpt.com/*"
@@ -35,6 +35,7 @@
         "picker.js",
         "identity.js",
         "dot.js",
+        "reminder.js",
         "work.js"
       ],
       "run_at": "document_idle"

@@ -61,6 +61,7 @@ root.innerHTML='<style>'+dotStyle+workExtra+conversationStyle+'</style>'+
  '<div id="tip"></div><div id="suggest"></div></div></div></main><div id="tools" hidden></div>'+
  '<dialog id="dialog"><header><b id="label"></b>'+button('close','close',t('关闭','Close'))+'</header><pre id="preview"></pre><footer><div class="grow"></div><button id="cancel">'+t('取消','Cancel')+'</button><button id="accept"></button></footer></dialog></div>'
 connect(mount)
+installUpdateReminder(root,t,nativeOverlayOpen)
 const on=(id,fn)=>$(id).onclick=fn
 cwEditorGuard(root,$('input'),e=>{
  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229)handoff(e)

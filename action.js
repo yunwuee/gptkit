@@ -1,4 +1,4 @@
-importScripts('files.js','file-store.js')
+importScripts('files.js','file-store.js','catalog.js','updates.js')
 const session=chrome.storage.session
 const local=chrome.storage.local
 const slot='cw.bridge'
@@ -22,6 +22,12 @@ async function finish(job,answer,error){
 }
 async function handle(msg,sender){
  if(sender.origin!=='https://chatgpt.com'||!sender.tab)return
+ if(!sender.frameId&&msg.type==='gptkit.poll')return gptkitUpdates.poll()
+ if(!sender.frameId&&msg.type==='gptkit.claim')return gptkitUpdates.claim(msg.version)
+ if(!sender.frameId&&msg.type==='gptkit.openUpdate'){
+  await chrome.tabs.create({url:chrome.runtime.getURL('update.html')})
+  return {ok:true}
+ }
  const id=sender.tab.id
  if(!sender.frameId&&msg.type==='readFile')return fetchFile(msg.fileId,msg.thread,msg.preview)
  const job=await get()
@@ -98,7 +104,10 @@ async function handle(msg,sender){
  }
 }
 chrome.runtime.onMessage.addListener((m,s,reply)=>{
- handle(m,s).then(x=>reply(x||{})).catch(()=>reply({error:'bridge'}))
+ const response=m?.type==='submit'
+  ? navigator.locks.request('gptkit-install',{mode:'shared',ifAvailable:true},lock=>lock?handle(m,s):{error:'busy'})
+  : handle(m,s)
+ response.then(x=>reply(x||{})).catch(()=>reply({error:'bridge'}))
  return true
 })
 chrome.tabs.onRemoved.addListener(async id=>{const job=await get();if(job?.tab===id)await finish(job,null,'closed')})

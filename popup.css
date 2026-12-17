@@ -34,3 +34,13 @@ small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;ma
 #checkState{font-variant-numeric:tabular-nums}
 #version{background:var(--tint);color:var(--accent)}
 #checkState.chevron{font:22px/16px system-ui;margin-right:3px}
+.reminder{cursor:pointer}
+.reminder:hover{background:var(--wash)}
+.reminder small{font-weight:400;letter-spacing:0}
+#reminders{appearance:none;position:relative;cursor:pointer;margin:0;padding:0;border:none;background:#a3aab6;border-radius:20px;width:36px;height:21px;transition:background-color .16s}
+#reminders:checked{background:#345fe9}
+#reminders:before{content:"";display:block;position:absolute;top:3px;left:3px;background:#fff;width:15px;height:15px;border-radius:50%;box-shadow:0 1px 3px #0002;transition:transform .16s}
+#reminders:checked:before{transform:translateX(15px)}
+#reminders:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#reminders:disabled{opacity:.6}
+@media(prefers-reduced-motion:reduce){#reminders,#reminders:before{transition:none}}

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GPTKit</title>
 <link rel="stylesheet" href="popup.css">
+<script src="catalog.js" defer></script>
+<script src="updates.js" defer></script>
 <script src="popup.js" defer></script>
 </head>
 <body>
@@ -24,7 +26,12 @@
   <span id="message"></span>
   <a id="release" target="_blank" rel="noopener noreferrer" hidden>查看新版</a>
  </div>
-  <a class="row" id="repo" target="_blank" rel="noopener noreferrer">
+ <label class="row reminder" for="reminders">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 20a3.5 3.5 0 0 1-6 0M6 9a6 6 0 0 1 12 0v2c0 3 2 4 2 5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1c0-1 2-2 2-5V9ZM12 2v1"/></svg>
+  <span class="label"><span id="reminderLabel">新版本提醒</span><small id="reminderInfo">在 ChatGPT 页面提示</small></span>
+  <input type="checkbox" role="switch" aria-labelledby="reminderLabel" aria-describedby="reminderInfo" id="reminders" disabled>
+ </label>
+ <a class="row" id="repo" target="_blank" rel="noopener noreferrer">
    <svg viewBox="0 0 24 24" class="github" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.63 22.4c.57.1.78-.25.78-.55v-2.14c-3.18.69-3.85-1.35-3.85-1.35-.53-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.33.95.11-.74.4-1.25.73-1.54-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.44-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .97-.31 3.16 1.17a11.1 11.1 0 0 1 5.76 0c2.2-1.48 3.16-1.17 3.16-1.17.63 1.58.23 2.74.12 3.03.74.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.36-5.23 5.65.41.36.78 1.05.78 2.12v3.17c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg>
    <span class="label"><span id="repoLabel">GitHub 仓库</span><small id="repoName"></small></span>
 
